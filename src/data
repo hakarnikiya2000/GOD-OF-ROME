@@ -1,1 +1,471 @@
+import type { ComposerFormState, DevicePlatform, DraftLanguage, SupportTopicId, UiLanguage } from '../types';
+
+export const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbDEuCwLtOjHCR2gP31e';
+export const WHATSAPP_HELP_CENTER_URL = 'https://faq.whatsapp.com/';
+export const APP_BRAND_NAME = 'GOD OF ROME METHOD';
+
+export const COUNTRY_CODES = [
+  { code: '+94', label: 'LK (+94)' },
+  { code: '+91', label: 'IN (+91)' },
+  { code: '+1', label: 'US/CA (+1)' },
+  { code: '+44', label: 'UK (+44)' },
+  { code: '+61', label: 'AU (+61)' },
+  { code: '+971', label: 'AE (+971)' },
+  { code: '+966', label: 'SA (+966)' },
+  { code: '+974', label: 'QA (+974)' },
+  { code: '+965', label: 'KW (+965)' },
+  { code: '+65', label: 'SG (+65)' },
+  { code: '+60', label: 'MY (+60)' },
+  { code: '+39', label: 'IT (+39)' },
+  { code: '+49', label: 'DE (+49)' },
+  { code: '+33', label: 'FR (+33)' },
+  { code: '+81', label: 'JP (+81)' },
+  { code: '+82', label: 'KR (+82)' },
+];
+
+export const DEVICE_PLATFORMS: DevicePlatform[] = [
+  'Android',
+  'iPhone (iOS)',
+  'WhatsApp Web',
+  'Windows / Mac Desktop',
+];
+
+export const SUPPORT_ADDRESSES = [
+  { email: 'support@support.whatsapp.com', labelEn: 'General Support', labelSi: 'සාමාන්‍ය සහාය' },
+  { email: 'android@support.whatsapp.com', labelEn: 'Android Support', labelSi: 'Android සහාය' },
+  { email: 'iphone@support.whatsapp.com', labelEn: 'iPhone Support', labelSi: 'iPhone සහාය' },
+  { email: 'smb_web@support.whatsapp.com', labelEn: 'WhatsApp Business', labelSi: 'WhatsApp Business' },
+];
+
+export interface SupportTopicMeta {
+  id: SupportTopicId;
+  label: Record<UiLanguage, string>;
+  shortDesc: Record<UiLanguage, string>;
+  defaultRecipient: string;
+  subject: Record<DraftLanguage, string>;
+  placeholderDetails: Record<UiLanguage, string>;
+}
+
+export const SUPPORT_TOPICS: SupportTopicMeta[] = [
+  {
+    id: 'technical',
+    label: {
+      en: 'Technical Issue',
+      si: 'තාක්ෂණික ගැටලුවක්',
+    },
+    shortDesc: {
+      en: 'App crashes, calls, notifications, or media errors',
+      si: 'App crash වීම, call, notification හෝ media ගැටලු',
+    },
+    defaultRecipient: 'support@support.whatsapp.com',
+    subject: {
+      en: 'Technical Support Request – WhatsApp App Issue',
+      si: 'තාක්ෂණික සහාය ඉල්ලීම – WhatsApp යෙදුම් ගැටලුව',
+    },
+    placeholderDetails: {
+      en: 'Describe when the issue started and any error message shown.',
+      si: 'ගැටලුව ආරම්භ වූ වේලාව සහ පෙනෙන දෝෂ පණිවිඩය (error message) සඳහන් කරන්න.',
+    },
+  },
+  {
+    id: 'verification',
+    label: {
+      en: 'Verification & Login Help',
+      si: 'Verification හා Login සහාය',
+    },
+    shortDesc: {
+      en: 'Not receiving SMS or voice verification code',
+      si: 'SMS හෝ Call verification කේතය නොලැබීම',
+    },
+    defaultRecipient: 'support@support.whatsapp.com',
+    subject: {
+      en: 'Verification Code Issue – My WhatsApp Number',
+      si: 'Verification කේත ගැටලුව – මගේ WhatsApp අංකය',
+    },
+    placeholderDetails: {
+      en: 'Mention whether SMS or call verification failed and your mobile network.',
+      si: 'SMS හෝ ඇමතුම් කේතය නොලැබුණු ආකාරය සහ ඔබේ දුරකථන ජාලය (network) සඳහන් කරන්න.',
+    },
+  },
+  {
+    id: 'lost_stolen',
+    label: {
+      en: 'Lost or Stolen Phone',
+      si: 'දුරකථනය නැතිවීම / සොරකම් කිරීම',
+    },
+    shortDesc: {
+      en: 'Request deactivation of your own account for safety',
+      si: 'ආරක්ෂාව සඳහා ඔබගේම ගිණුම තාවකාලිකව අක්‍රිය කර ගැනීමට',
+    },
+    defaultRecipient: 'support@support.whatsapp.com',
+    subject: {
+      en: 'Lost/Stolen: Please deactivate my account',
+      si: 'Lost/Stolen: කරුණාකර මගේ ගිණුම තාවකාලිකව අක්‍රිය කරන්න',
+    },
+    placeholderDetails: {
+      en: 'Add the approximate date your phone was lost or stolen.',
+      si: 'දුරකථනය නැතිවූ හෝ සොරකම් කළ දිනය සඳහන් කරන්න.',
+    },
+  },
+  {
+    id: 'account_recovery',
+    label: {
+      en: 'Account Access & Recovery',
+      si: 'ගිණුමට පිවිසීමේ හා නැවත ලබාගැනීමේ සහාය',
+    },
+    shortDesc: {
+      en: 'Help regaining access to your own WhatsApp account',
+      si: 'ඔබගේම WhatsApp ගිණුමට නැවත පිවිසීමට සහාය ලබාගැනීම',
+    },
+    defaultRecipient: 'support@support.whatsapp.com',
+    subject: {
+      en: 'Request for Assistance Accessing My Own WhatsApp Account',
+      si: 'මගේ WhatsApp ගිණුමට නැවත පිවිසීම සඳහා සහාය ඉල්ලීම',
+    },
+    placeholderDetails: {
+      en: 'Explain briefly why you cannot sign in to your own account.',
+      si: 'ඔබගේම ගිණුමට පිවිසිය නොහැකි හේතුව කෙටියෙන් සඳහන් කරන්න.',
+    },
+  },
+  {
+    id: 'backup_restore',
+    label: {
+      en: 'Chat Backup & Restore',
+      si: 'Chat Backup හා Restore ගැටලු',
+    },
+    shortDesc: {
+      en: 'Cloud backup, Google Drive, or iCloud restore issues',
+      si: 'Google Drive හෝ iCloud backup සහ restore ගැටලු',
+    },
+    defaultRecipient: 'support@support.whatsapp.com',
+    subject: {
+      en: 'Help Needed with WhatsApp Chat Backup and Restore',
+      si: 'WhatsApp Chat Backup හා Restore සඳහා සහාය අවශ්‍යයි',
+    },
+    placeholderDetails: {
+      en: 'Share whether the backup is stuck uploading, downloading, or not found.',
+      si: 'Backup එක upload/download වීමේදී නතර වේද යන්න හෝ error එක සඳහන් කරන්න.',
+    },
+  },
+  {
+    id: 'general',
+    label: {
+      en: 'General Inquiry',
+      si: 'සාමාන්‍ය සහාය විමසුම',
+    },
+    shortDesc: {
+      en: 'Questions about settings, features, or privacy options',
+      si: 'සැකසුම්, විශේෂාංග හෝ පෞද්ගලිකත්වය පිළිබඳ විමසුම්',
+    },
+    defaultRecipient: 'support@support.whatsapp.com',
+    subject: {
+      en: 'General Inquiry – WhatsApp Account Support',
+      si: 'සාමාන්‍ය විමසුම – WhatsApp ගිණුම් සහාය',
+    },
+    placeholderDetails: {
+      en: 'Write your question clearly so the support team can assist faster.',
+      si: 'සහාය කණ්ඩායමට ඉක්මනින් උදව් කළ හැකි වන පරිදි ඔබේ ප්‍රශ්නය පැහැදිලිව ලියන්න.',
+    },
+  },
+];
+
+export function formatFullPhone(countryCode: string, phoneNumber: string): string {
+  const cleaned = phoneNumber.replace(/[^\d]/g, '').replace(/^0+/, '');
+  if (!cleaned) return '';
+  return `${countryCode} ${cleaned}`;
+}
+
+export function buildSupportEmail(state: ComposerFormState): { subject: string; body: string } {
+  const topic = SUPPORT_TOPICS.find((t) => t.id === state.topicId) ?? SUPPORT_TOPICS[0];
+  const fullPhone = formatFullPhone(state.countryCode, state.phoneNumber);
+  const nameText = state.fullName.trim();
+  const detailsText = state.issueDetails.trim();
+  const appVer = state.appVersion.trim();
+  const deviceMod = state.deviceModel.trim();
+
+  const subject = fullPhone
+    ? `${topic.subject[state.draftLanguage]} (${fullPhone})`
+    : topic.subject[state.draftLanguage];
+
+  if (state.draftLanguage === 'si') {
+    const accountInfoLines = [
+      fullPhone ? `- මගේ WhatsApp අංකය: ${fullPhone}` : '- මගේ WhatsApp අංකය: [ඔබේ අංකය ඇතුළත් කරන්න]',
+      `- උපාංගය / Platform: ${state.platform}`,
+      deviceMod ? `- උපාංග මාදිලිය: ${deviceMod}` : null,
+      appVer ? `- WhatsApp සංස්කරණය (Version): ${appVer}` : null,
+    ].filter(Boolean);
+
+    const introMap: Record<SupportTopicId, string> = {
+      technical:
+        'මගේ WhatsApp යෙදුම භාවිතා කිරීමේදී තාක්ෂණික ගැටලුවකට මුහුණ දීමට සිදු වී ඇත. කරුණාකර මෙම ගැටලුව විසඳා ගැනීමට මට උපකාර කරන්න.',
+      verification:
+        'මගේ WhatsApp දුරකථන අංකය සත්‍යාපනය (verify) කිරීමේදී මට කේතය (OTP) ලබා ගැනීමට නොහැකි වී ඇත. කරුණාකර මට සහාය වන්න.',
+      lost_stolen:
+        'මගේ දුරකථනය නැති වී / සොරකම් කර ඇත. ආරක්ෂක පියවරක් ලෙස කරුණාකර පහත සඳහන් මගේ WhatsApp ගිණුම තාවකාලිකව අක්‍රිය (deactivate) කරන්න.',
+      account_recovery:
+        'මගේ WhatsApp ගිණුමට නැවත පිවිසීමේදී මට ගැටලුවක් ඇති වී තිබේ. කරුණාකර මගේ ගිණුමට නැවත ප්‍රවේශය ලබා ගැනීමට අවශ්‍ය මගපෙන්වීම ලබා දෙන්න.',
+      backup_restore:
+        'මගේ WhatsApp chat backup / restore ක්‍රියාවලියේදී ගැටලුවක් පවතී. කරුණාකර මගේ පණිවිඩ ආරක්ෂිතව නැවත ලබා ගැනීමට උපකාර කරන්න.',
+      general:
+        'මගේ WhatsApp ගිණුම පිළිබඳව පහත සඳහන් කරුණ සම්බන්ධයෙන් මට සහාය අවශ්‍ය වී ඇත.',
+    };
+
+    const parts = [
+      'ආයුබෝවන් WhatsApp සහාය කණ්ඩායම,',
+      '',
+      introMap[state.topicId],
+      '',
+      'ගිණුම් හා උපාංග තොරතුරු:',
+      ...accountInfoLines,
+      '',
+      detailsText
+        ? `වැඩිදුර විස්තර:\n${detailsText}`
+        : 'වැඩිදුර විස්තර:\n[කරුණාකර ඔබේ ගැටලුව පිළිබඳ කෙටි විස්තරයක් මෙහි ලියන්න.]',
+      '',
+      'ඔබගේ කාලයට සහ සහායට ස්තූතියි.',
+      '',
+      'මෙයට විශ්වාසී,',
+      nameText || '[ඔබේ නම]',
+    ];
+
+    return { subject, body: parts.join('\n') };
+  }
+
+  const accountInfoLines = [
+    fullPhone ? `- My WhatsApp Number: ${fullPhone}` : '- My WhatsApp Number: [Enter your phone number with country code]',
+    `- Platform: ${state.platform}`,
+    deviceMod ? `- Device Model: ${deviceMod}` : null,
+    appVer ? `- WhatsApp App Version: ${appVer}` : null,
+  ].filter(Boolean);
+
+  const introMap: Record<SupportTopicId, string> = {
+    technical:
+      'I am experiencing a technical issue while using my WhatsApp account. Could you please help me troubleshoot and resolve this problem?',
+    verification:
+      'I am having trouble receiving the verification code (SMS or voice call) to sign in to my own WhatsApp account. Please help me verify my number.',
+    lost_stolen:
+      'My phone has been lost or stolen. As a safety precaution, please deactivate my personal WhatsApp account associated with the phone number listed below.',
+    account_recovery:
+      'I am unable to access my own WhatsApp account and would appreciate your assistance in reviewing my account and guiding me on how to regain access securely.',
+    backup_restore:
+      'I am encountering an issue with my WhatsApp chat backup or restore process. Please assist me with recovering or completing my backup properly.',
+    general:
+      'I am writing to request support regarding my personal WhatsApp account. I would appreciate your help with the details below.',
+  };
+
+  const parts = [
+    'Hello WhatsApp Support Team,',
+    '',
+    introMap[state.topicId],
+    '',
+    'Account & Device Details:',
+    ...accountInfoLines,
+    '',
+    detailsText
+      ? `Additional Details:\n${detailsText}`
+      : 'Additional Details:\n[Please describe your issue clearly here.]',
+    '',
+    'Thank you for your time and assistance.',
+    '',
+    'Best regards,',
+    nameText || '[Your Name]',
+  ];
+
+  return { subject, body: parts.join('\n') };
+}
+
+export function buildMailtoHref(to: string, subject: string, body: string): string {
+  const safeTo = to.trim() || 'support@support.whatsapp.com';
+  const params = new URLSearchParams({ subject, body });
+  return `mailto:${encodeURIComponent(safeTo)}?${params.toString().replace(/\+/g, '%20')}`;
+}
+
+export function buildGmailHref(to: string, subject: string, body: string): string {
+  const safeTo = to.trim() || 'support@support.whatsapp.com';
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: safeTo,
+    su: subject,
+    body,
+  });
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+export const UI_COPY = {
+  si: {
+    navCompose: 'Email සකසන්න',
+    navHistory: 'සුරැකි කෙටුම්පත්',
+    navGuide: 'නිල උපදෙස්',
+    topCta: 'Email App විවෘත කරන්න',
+    channelTitle: 'WhatsApp නාලිකාව',
+    channelDesc: 'නව යාවත්කාලීන සහ තොරතුරු සඳහා අපගේ නාලිකාව සමඟ එක්වන්න.',
+    channelButton: 'නාලිකාවට එක්වන්න',
+    topicsHeading: 'සහාය මාතෘකා',
+    composeHeading: 'WhatsApp Support Email සකස් කරන්න',
+    composeSubtitle:
+      'ඔබගේම WhatsApp ගිණුමේ තාක්ෂණික හෝ ප්‍රවේශ ගැටලු සඳහා පහසුවෙන් email කෙටුම්පතක් සකස් කර ඔබේ email යෙදුමෙන් යවන්න.',
+    formSectionDetails: 'ඔබගේ තොරතුරු',
+    labelUiLang: 'අතුරුමුහුණත් භාෂාව',
+    labelDraftLang: 'Email භාෂාව',
+    draftLangTip: 'ඉංග්‍රීසි භාෂාවෙන් යැවීමෙන් බොහෝ විට ඉක්මන් පිළිතුරක් ලැබේ.',
+    labelTopic: 'සහාය වර්ගය',
+    labelRecipient: 'යවන ලිපිනය (To)',
+    labelName: 'ඔබේ නම',
+    placeholderName: 'උදා: Kasun Perera',
+    labelPhone: 'ඔබේ WhatsApp අංකය',
+    placeholderPhone: '771234567',
+    labelPlatform: 'උපාංගය / Platform',
+    labelDeviceModel: 'දුරකථන මාදිලිය (අත්‍යවශ්‍ය නොවේ)',
+    placeholderDeviceModel: 'උදා: Samsung A54 / iPhone 14',
+    labelAppVersion: 'App Version (අත්‍යවශ්‍ය නොවේ)',
+    placeholderAppVersion: 'උදා: 2.25.x',
+    labelDetails: 'ගැටලුව පිළිබඳ විස්තර',
+    previewHeading: 'Email පෙරදසුන',
+    manualModeNotice: 'අතින් සංස්කරණය කර ඇත',
+    resetDraft: 'මුල් සැකිල්ලට ගන්න',
+    labelSubject: 'මාතෘකාව (Subject)',
+    labelBody: 'පණිවිඩය (Body)',
+    charsLabel: 'අකුරු',
+    wordsLabel: 'වචන',
+    btnCopySubject: 'මාතෘකාව Copy',
+    btnCopyBody: 'පණිවිඩය Copy',
+    btnCopyAll: 'සම්පූර්ණ Email Copy',
+    btnSaveDraft: 'කෙටුම්පත සුරකින්න',
+    btnOpenMail: 'Email App එකෙන් යවන්න',
+    btnOpenGmail: 'Gmail Web විවෘත කරන්න',
+    disclaimer:
+      'සටහන: මෙම යෙදුම ස්වයංක්‍රීයව email නොයවයි. එය ඔබගේම ගිණුමේ නිත්‍යානුකූල සහාය ඉල්ලීම් සඳහා කෙටුම්පතක් සකස් කර ඔබේ email යෙදුම හරහා විවෘත කරයි.',
+    historyHeading: 'සුරැකි Email කෙටුම්පත්',
+    historySubtitle: 'මෙම උපාංගයේ පමණක් සුරකින ලද ඔබේ පෙර කෙටුම්පත්.',
+    historySearchPlaceholder: 'මාතෘකාව, නම හෝ අංකය සොයන්න...',
+    historyFilterAll: 'සියල්ල',
+    historyClearAll: 'සියල්ල මකන්න',
+    historyEmptyTitle: 'තවමත් සුරැකි කෙටුම්පත් නොමැත',
+    historyEmptyDesc: 'Email කෙටුම්පතක් සකස් කර "කෙටුම්පත සුරකින්න" ක්ලික් කළ විට එය මෙහි දිස්වේ.',
+    historyGoCompose: 'පළමු කෙටුම්පත සකසන්න',
+    historyLoad: 'නැවත විවෘත කරන්න',
+    historyCopy: 'Copy කරන්න',
+    historyDelete: 'මකන්න',
+    guideHeading: 'WhatsApp නිල සහාය මාර්ගෝපදේශය',
+    guideSubtitle: 'ඔබගේ ගිණුමේ ගැටලුවක් සඳහා වේගවත් හා ආරක්ෂිතම ප්‍රතිචාරය ලබා ගැනීමට මෙම පියවර අනුගමනය කරන්න.',
+    guideOpenFaq: 'නිල WhatsApp Help Center විවෘත කරන්න',
+    toastCopied: 'Clipboard වෙත පිටපත් කරන ලදී.',
+    toastSaved: 'කෙටුම්පත සුරකින ලදී.',
+    toastDeleted: 'කෙටුම්පත මකා දමන ලදී.',
+    toastCleared: 'සියලුම කෙටුම්පත් මකා දමන ලදී.',
+    toastReset: 'පෝරමයට අනුව කෙටුම්පත යාවත්කාලීන කරන ලදී.',
+    footerNote: 'නිල WhatsApp හෝ Meta ආයතනයට අනුබද්ධ නොවේ · පෞද්ගලික ගිණුම් සහාය කෙටුම්පත් මෙවලමක්',
+  },
+  en: {
+    navCompose: 'Compose',
+    navHistory: 'Saved Drafts',
+    navGuide: 'Official Guide',
+    topCta: 'Open Email App',
+    channelTitle: 'WhatsApp Channel',
+    channelDesc: 'Follow our official channel for updates and announcements.',
+    channelButton: 'Join Channel',
+    topicsHeading: 'Support Topics',
+    composeHeading: 'Compose WhatsApp Support Email',
+    composeSubtitle:
+      'Prepare a clear support email draft for your own WhatsApp account issue and open it directly in your email client.',
+    formSectionDetails: 'Your Details',
+    labelUiLang: 'Interface Language',
+    labelDraftLang: 'Email Language',
+    draftLangTip: 'Sending in English usually receives faster support responses.',
+    labelTopic: 'Support Topic',
+    labelRecipient: 'Recipient (To)',
+    labelName: 'Your Name',
+    placeholderName: 'e.g. Kasun Perera',
+    labelPhone: 'Your WhatsApp Number',
+    placeholderPhone: '771234567',
+    labelPlatform: 'Platform / Device',
+    labelDeviceModel: 'Device Model (Optional)',
+    placeholderDeviceModel: 'e.g. Samsung A54 / iPhone 14',
+    labelAppVersion: 'App Version (Optional)',
+    placeholderAppVersion: 'e.g. 2.25.x',
+    labelDetails: 'Issue Details',
+    previewHeading: 'Email Preview',
+    manualModeNotice: 'Manually edited',
+    resetDraft: 'Reset to template',
+    labelSubject: 'Subject',
+    labelBody: 'Message Body',
+    charsLabel: 'chars',
+    wordsLabel: 'words',
+    btnCopySubject: 'Copy Subject',
+    btnCopyBody: 'Copy Body',
+    btnCopyAll: 'Copy Full Email',
+    btnSaveDraft: 'Save Draft',
+    btnOpenMail: 'Open in Email App',
+    btnOpenGmail: 'Open in Gmail Web',
+    disclaimer:
+      'Note: This tool does not send emails automatically. It prepares a draft for your own legitimate account support request and opens your email client.',
+    historyHeading: 'Saved Email Drafts',
+    historySubtitle: 'Previous drafts stored locally in your browser.',
+    historySearchPlaceholder: 'Search by subject, name, or number...',
+    historyFilterAll: 'All Topics',
+    historyClearAll: 'Clear All',
+    historyEmptyTitle: 'No saved drafts yet',
+    historyEmptyDesc: 'Compose an email and click "Save Draft" to store it here for quick reuse.',
+    historyGoCompose: 'Create First Draft',
+    historyLoad: 'Load in Composer',
+    historyCopy: 'Copy',
+    historyDelete: 'Delete',
+    guideHeading: 'Official WhatsApp Support Guide',
+    guideSubtitle: 'Follow these steps to contact WhatsApp Support safely and get faster responses for your personal account.',
+    guideOpenFaq: 'Visit Official WhatsApp Help Center',
+    toastCopied: 'Copied to clipboard.',
+    toastSaved: 'Draft saved locally.',
+    toastDeleted: 'Draft deleted.',
+    toastCleared: 'All drafts cleared.',
+    toastReset: 'Draft synced back to form template.',
+    footerNote: 'Independent utility not affiliated with WhatsApp or Meta · Personal support email drafter',
+  },
+} as const;
+
+export const HELP_GUIDE_STEPS: Array<{
+  title: Record<UiLanguage, string>;
+  body: Record<UiLanguage, string>;
+}> = [
+  {
+    title: {
+      en: 'Use Your Own Registered Number',
+      si: 'ඔබගේම ලියාපදිංචි දුරකථන අංකය භාවිතා කරන්න',
+    },
+    body: {
+      en: 'Always include your full international country code (for example, +94 77XXXXXXX) without leading zeros so support can locate your account quickly.',
+      si: 'සහාය කණ්ඩායමට ඔබේ ගිණුම ඉක්මනින් හඳුනා ගත හැකි වන පරිදි, මුල් බිංදුව (0) ඉවත් කර රටේ කේතය (+94) සමඟ සම්පූර්ණ අංකය ඇතුළත් කරන්න.',
+    },
+  },
+  {
+    title: {
+      en: 'Check In-App Contact First',
+      si: 'පළමුව WhatsApp යෙදුම තුළ ඇති Help අංශය බලන්න',
+    },
+    body: {
+      en: 'When possible, open WhatsApp Settings > Help > Contact Us. Submitting through the app automatically attaches useful device diagnostic details.',
+      si: 'හැකි නම් WhatsApp > Settings > Help > Contact Us හරහා පණිවිඩය යවන්න. එමගින් ඔබේ උපාංගයේ තාක්ෂණික තොරතුරු ස්වයංක්‍රීයව එක් වේ.',
+    },
+  },
+  {
+    title: {
+      en: 'Keep Descriptions Clear and Factual',
+      si: 'ගැටලුව පැහැදිලිව හා කෙටියෙන් සඳහන් කරන්න',
+    },
+    body: {
+      en: 'State the exact error message, when the problem started, and your phone model or app version. Never send passwords or 6-digit verification codes by email.',
+      si: 'දිස්වන දෝෂ පණිවිඩය (error message), ගැටලුව ආරම්භ වූ දිනය සහ දුරකථන මාදිලිය සඳහන් කරන්න. කිසි විටෙකත් ඔබගේ 6-ඉලක්කම් verification කේතය email මගින් නොයවන්න.',
+    },
+  },
+  {
+    title: {
+      en: 'Allow Time for a Reply',
+      si: 'පිළිතුරක් ලැබෙන තෙක් ඉවසීමෙන් රැඳී සිටින්න',
+    },
+    body: {
+      en: 'Support replies come directly to your email inbox. Sending one clear email is much more effective than sending repeated duplicate messages.',
+      si: 'සහාය කණ්ඩායමේ පිළිතුර ඔබගේ email ලිපිනයට ලැබෙනු ඇත. එකම පණිවිඩය නැවත නැවත යවනවාට වඩා පැහැදිලි එක් email පණිවිඩයක් යැවීම වඩාත් ඵලදායී වේ.',
+    },
+  },
+];
 
